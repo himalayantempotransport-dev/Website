@@ -293,8 +293,8 @@ figcaption strong {display: block; text-transform: uppercase; color: #b788ff; fo
 .google a {background: white; color: var(--navy); border-radius: 999px; margin-left: auto; min-height: 58px; padding-inline: 2.5rem; font: 700 1rem "Plus Jakarta Sans", sans-serif}
 .google a:hover {background: #e7dcff; color: var(--brand)}
 .coverage {display: grid; grid-template-columns: 59% 41%; min-height: clamp(24rem,30.56vw,27.5rem); overflow: hidden}
-.map {width: min(95.4%,811px); justify-self: end; align-self: end; aspect-ratio: 811 / 395; overflow: hidden; filter: blur(1px)}
-.map img {width: 100%; height: auto}
+.map {width: min(95.4%,811px); justify-self: end; align-self: end; aspect-ratio: 2816 / 1456; overflow: hidden; filter: blur(1px)}
+.map img {width: 100%; height: 100%; object-fit: contain; object-position: bottom center}
 .stats {align-self: center; padding: 2.5rem 1.25rem 2.5rem 0; color: #484848}
 .stats h2 {font-size: 1.5rem; max-width: 22rem; letter-spacing: -.055em; line-height: 1.33; color: #333; text-transform: uppercase}
 .stats dl {display: grid; grid-template-columns: 8.75rem auto; gap: 1.25rem 0; margin-top: 2rem}
@@ -411,7 +411,7 @@ dialog .button {border-radius: 10px; min-height: 50px; margin-top: 1.5rem}
   .stats dl {grid-template-columns: 34% 1fr}
   .stats dl div {font-size: 1rem}
   .coverage {grid-template-columns: 55% 45%; min-height: 0}
-  .map {width: 120%}
+  .map {width: 100%}
   .social-art {width: 50%; right: 5%}
   .footer-main {grid-template-columns: 1.1fr .85fr 1fr; gap: 1rem; padding-inline: 0}
   .footer-top > a:not(.brand) {display: none}
