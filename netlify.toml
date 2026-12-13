@@ -3,5 +3,9 @@
   publish = "dist"
   functions = "netlify/functions"
 
+[build.environment]
+  # Non-secret config values that also appear in public HTML/docs; SMTP_PASS and RESEND_API_KEY remain scanned.
+  SECRETS_SCAN_OMIT_KEYS = "SMTP_USER,SMTP_HOST,SMTP_PORT,QUOTE_TO_EMAIL,NO_REPLY_EMAIL"
+
 [functions]
   node_bundler = "esbuild"
