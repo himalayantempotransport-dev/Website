@@ -102,8 +102,11 @@ function setupQuote(form) {
     }
   });
 
-  form.addEventListener('submit', event => {
+  const submitButton = form.querySelector('button[type="submit"]');
+  const status = form.querySelector('#form-status');
+  form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (submitButton.disabled) return;
     const request = [
       'Hello HTT, please send me a quote.',
       '',
@@ -114,15 +117,30 @@ function setupQuote(form) {
       'Mobile: +91 ' + mobile.value.replace(/\D/g, '').slice(-10),
     ].join('\n');
 
-    const chat = whatsappQuoteUrl(WHATSAPP_NUMBER, request);
-    if (chat) {
-      window.location.assign(chat.href);
+    const fields = new URLSearchParams(new FormData(form));
+    fields.set('type', type.selectedOptions[0].text);
+    fields.set('mobile', '+91 ' + mobile.value.replace(/\D/g, '').slice(-10));
+    submitButton.disabled = true;
+    status.textContent = 'Sending your request…';
+    try {
+      // Netlify removes data-netlify when it registers the form at deploy time.
+      if (form.hasAttribute('data-netlify')) throw new Error('Form is not registered');
+      const response = await fetch(form.action, { method: 'POST', body: fields });
+      if (!response.ok) throw new Error('Submission was not accepted');
+    } catch {
+      status.textContent = 'Receipt unconfirmed.';
+      message.textContent = request;
+      copyStatus.textContent = '';
+      review.showModal();
       return;
+    } finally {
+      submitButton.disabled = false;
     }
-
-    message.textContent = request;
-    copyStatus.textContent = '';
-    review.showModal();
+    status.textContent = 'Quote request received. Our team will contact you on the number provided.';
+    form.reset();
+    updateSizes();
+    const chat = whatsappQuoteUrl(WHATSAPP_NUMBER, request);
+    if (chat) window.location.assign(chat.href);
   });
 
   document.querySelector('#copy-request').addEventListener('click', async () => {
@@ -135,4 +153,30 @@ function setupQuote(form) {
       copyStatus.textContent = 'Your request is selected. Use Copy to copy it.';
     }
   });
+}
+
+const callDialog = document.getElementById('call-options');
+if (callDialog && typeof callDialog.showModal === 'function') {
+  document.getElementById('call-us').addEventListener('click', event => {
+    event.preventDefault();
+    callDialog.showModal();
+  });
+}
+
+if (callDialog) {
+  const feedback = callDialog.querySelector('.call-feedback');
+  callDialog.addEventListener('close', () => { feedback.textContent = ''; });
+  for (const button of callDialog.querySelectorAll('.copy-phone')) {
+    button.addEventListener('click', async () => {
+      const card = button.closest('.phone-card');
+      const number = card.querySelector('.dial').getAttribute('href').slice(4);
+      try {
+        await navigator.clipboard.writeText(number);
+        feedback.textContent = card.querySelector('.phone-number').textContent.trim() + ' copied.';
+      } catch {
+        window.getSelection().selectAllChildren(card.querySelector('.phone-number'));
+        feedback.textContent = 'Number selected. Use Copy to copy it.';
+      }
+    });
+  }
 }

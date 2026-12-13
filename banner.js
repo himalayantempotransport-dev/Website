@@ -7,10 +7,4 @@
   copy.setAttribute('aria-hidden', 'true');
   track.append(copy);
   banner.classList.add('is-ready');
-
-  const toggle = banner.querySelector('.partner-toggle');
-  toggle.addEventListener('click', () => {
-    const paused = banner.classList.toggle('is-paused');
-    toggle.setAttribute('aria-label', paused ? 'Play partner banner' : 'Pause partner banner');
-  });
 })();

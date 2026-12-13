@@ -36,7 +36,7 @@
         <p>Himalayan Tempo Transport The Most Trusted Packers, Movers &amp; Transport Services Across North India.</p>
         <div class="hero-actions">
           <a class="button" href="#quote">Book a Truck</a>
-          <a class="button outline" href="tel:+919216182894">Call Us</a>
+          <a class="button outline" id="call-us" href="tel:+918195950099" aria-haspopup="dialog">Call Us</a>
         </div>
         <small>Verified Indian transport <span>|</span> Verified Drivers <span>|</span> 24/7 Support</small>
       </div>
@@ -53,16 +53,9 @@
               <li class="partner-mark partner-dabur"><img src="assets/dabur.png" alt="Dabur" width="350" height="350"></li>
               <li class="partner-mark partner-godrej"><img src="assets/godrej.png" alt="Godrej" width="260" height="146"></li>
               <li class="partner-mark partner-green"><img src="assets/green.png" alt="Greenleaf Industries" width="226" height="226"></li>
-              <li class="partner-portraits" aria-label="HTT customers">
-                <img src="assets/aksh.png" alt="Aksh Rajput" width="42" height="42">
-                <img src="assets/arman.png" alt="Arman Pratap Tiwari" width="42" height="42">
-                <img src="assets/akansha.png" alt="Akansha Prakash" width="42" height="42">
-                <img src="assets/ansh.png" alt="Ansh Panwar" width="42" height="42">
-              </li>
             </ul>
           </div>
         </div>
-        <button class="partner-toggle" type="button" aria-label="Pause partner banner" aria-controls="partner-track"></button>
       </div>
     </section>
 
@@ -180,7 +173,10 @@
             </div>
           </address>
         </div>
-        <form id="quote" aria-labelledby="quote-title" method="dialog">
+        <form id="quote" name="HTT-quotes" aria-labelledby="quote-title" method="post" action="/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="HTT-quotes">
+          <input type="hidden" name="subject" value="New HTT transport quote request">
+          <label hidden style="display:none">Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label>
           <h3 id="quote-title">Request a Quote</h3>
           <p>Trusted by Thousands Across India</p>
           <span class="ribbon">MOVE WITH HTT.in</span>
@@ -222,7 +218,7 @@
           </div>
           <button class="button" type="submit">Ask for a Quote</button>
           <noscript>To request a quote, call <a href="tel:+919216182894">+91 92161 82894</a>.</noscript>
-          <div class="sr-only" role="status" id="form-status"></div>
+          <div role="status" id="form-status"></div>
         </form>
       </div>
     </section>
@@ -393,12 +389,9 @@
       <div>
         <h2>Stay up to date with HTT.</h2>
         <a href="https://www.instagram.com/himalayan_tt/">Follow us on Instagram for updates.</a>
-        <a class="button pill register" href="mailto:himalayantempotransport@gmail.com?subject=HTT%20updates&amp;body=Hello%20HTT%2C%20please%20register%20this%20email%20address%20for%20updates." aria-label="Register for HTT updates by email">Register Now <img src="assets/white-arrow.svg" alt="" loading="lazy"></a>
         <div class="networks">
-          <a href="https://www.facebook.com/search/pages/?q=Himalayan%20Tempo%20Transport"><img src="assets/facebook.png" alt="Find HTT on Facebook" loading="lazy" width="128" height="128"></a>
+          <a href="https://www.facebook.com/share/1BPk7vU85T/"><img src="assets/facebook.png" alt="HTT on Facebook" loading="lazy" width="128" height="128"></a>
           <a href="https://www.instagram.com/himalayan_tt/"><img src="assets/instagram.png" alt="HTT on Instagram" loading="lazy" width="70" height="70"></a>
-          <a href="https://www.linkedin.com/search/results/companies/?keywords=Himalayan%20Tempo%20Transport"><img src="assets/linkedin.png" alt="Find HTT on LinkedIn" loading="lazy" width="128" height="128"></a>
-          <a href="https://www.pinterest.com/search/pins/?q=Himalayan%20Tempo%20Transport"><img src="assets/pinterest.png" alt="Find HTT on Pinterest" loading="lazy" width="128" height="128"></a>
         </div>
       </div>
     </div>
@@ -407,6 +400,36 @@
       <small>Made with care for Indian families and businesses</small>
     </div>
   </footer>
+
+  <dialog id="call-options" aria-labelledby="call-title" aria-describedby="call-hint" closedby="any">
+    <header class="call-header">
+      <div class="call-top">
+        <span class="call-brand"><b aria-hidden="true">HT<span>T</span></b> Himalayan Tempo Transport</span>
+        <form method="dialog"><button class="close" aria-label="Close phone numbers">×</button></form>
+      </div>
+      <h2 id="call-title">Call our team</h2>
+      <p id="call-hint">Choose a number to open your dialler.</p>
+    </header>
+    <div class="call-numbers">
+      <div class="phone-card">
+        <span class="phone-tile" aria-hidden="true"></span>
+        <p class="phone-number"><small>+91</small> 81959 50099</p>
+        <div class="phone-actions">
+          <a class="dial" href="tel:+918195950099" aria-label="Call +91 81959 50099">Call</a>
+          <button class="copy-phone" type="button" aria-label="Copy +91 81959 50099" title="Copy number"><span aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="phone-card">
+        <span class="phone-tile" aria-hidden="true"></span>
+        <p class="phone-number"><small>+91</small> 92161 82894</p>
+        <div class="phone-actions">
+          <a class="dial" href="tel:+919216182894" aria-label="Call +91 92161 82894">Call</a>
+          <button class="copy-phone" type="button" aria-label="Copy +91 92161 82894" title="Copy number"><span aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </div>
+    <p class="call-feedback" role="status"></p>
+  </dialog>
 
   <dialog id="details" aria-labelledby="service-name" closedby="any">
     <form method="dialog"><button class="close" aria-label="Close service details">×</button></form>
@@ -422,7 +445,7 @@
     <form method="dialog"><button class="close" aria-label="Edit quote request">×</button></form>
     <p class="eyebrow">Request quote</p>
     <h2 id="review-title">Your quote request</h2>
-    <p>WhatsApp quotes are temporarily unavailable. You can copy your details or <a href="tel:+919216182894">call our team</a>.</p>
+    <p>We couldn’t confirm receipt. You can try again, copy your details, or <a href="tel:+919216182894">call our team</a>.</p>
     <p id="message"></p>
     <button class="button" id="copy-request" type="button">Copy request</button>
     <p id="copy-status" role="status"></p>
