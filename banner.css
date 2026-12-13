@@ -1,0 +1,157 @@
+.partner-banner {
+  --partner-surface: #0a0a0a;
+  color: #fafafa;
+  background: var(--partner-surface);
+}
+
+.partner-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 3.5vw, 52px);
+  min-height: clamp(14rem, 20vw, 18rem);
+  padding-block: 2rem clamp(2rem, 3vw, 3rem);
+}
+
+.partner-heading {
+  margin: 0;
+  color: var(--subtle);
+  font-size: clamp(1.35rem, 1rem + 1.11vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+.partner-window { min-width: 0; container-type: inline-size; }
+.partner-track ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The supplied PNGs have transparent margins of different sizes. */
+.partner-mark {
+  flex: none;
+  position: relative;
+  overflow: hidden;
+  width: var(--mark-width);
+  aspect-ratio: var(--mark-ratio);
+}
+
+.partner-mark img {
+  position: absolute;
+  display: block;
+  width: var(--image-width);
+  height: auto;
+  max-width: none;
+  left: var(--image-left);
+  top: var(--image-top);
+}
+
+.partner-unilever {
+  --mark-width: clamp(130px, 11vw, 164px); --mark-ratio: 472 / 160;
+  --image-width: 127.12%; --image-left: -13.56%; --image-top: -90.625%;
+}
+
+.partner-wellcare {
+  --mark-width: clamp(123px, 11.5vw, 170px); --mark-ratio: 410 / 123;
+  --image-width: 185.37%; --image-left: -39.76%; --image-top: -138.21%;
+}
+
+.partner-dabur {
+  --mark-width: clamp(56px, 5vw, 76px); --mark-ratio: 174 / 156;
+  --image-width: 201.15%; --image-left: -50.57%; --image-top: -62.18%;
+}
+
+.partner-godrej {
+  --mark-width: 94px; --mark-ratio: 233 / 114;
+  --image-width: 111.59%; --image-left: -5.15%; --image-top: -15.79%;
+}
+
+.partner-green {
+  --mark-width: clamp(51px, 5vw, 72px); --mark-ratio: 1;
+  --image-width: 138.65%; --image-left: -20.25%; --image-top: -19.63%;
+}
+
+.partner-portraits { display: flex; }
+.partner-portraits img {
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border: 2px solid var(--partner-surface);
+  border-radius: 50%;
+  background: #26242a;
+}
+.partner-portraits img + img { margin-left: -9px; }
+
+.partner-toggle, .partner-track [aria-hidden="true"] { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-ready .partner-window {
+    --edge: clamp(20px, 10%, 85px);
+    --fade: linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+    overflow: hidden;
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+  .is-ready .partner-track {
+    display: flex;
+    width: max-content;
+    animation: partners-to-right 32s linear infinite;
+  }
+  .is-ready .partner-track ul {
+    --gap: clamp(30px, 3.7vw, 56px);
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    gap: var(--gap);
+    min-width: 100cqi;
+    padding-inline: calc(var(--gap) / 2);
+  }
+  .partner-banner.is-paused .partner-track { animation-play-state: paused; }
+  .is-ready .partner-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #696971;
+    border-radius: 50%;
+    color: #fafafa;
+    background: transparent;
+    cursor: pointer;
+  }
+  .partner-toggle::before {
+    content: '';
+    box-sizing: border-box;
+    width: 10px;
+    height: 13px;
+    border-inline: 3px solid;
+  }
+  .is-paused .partner-toggle::before {
+    width: 0;
+    height: 0;
+    margin-left: 2px;
+    border: solid transparent;
+    border-width: 7px 0 7px 11px;
+    border-left-color: currentColor;
+  }
+}
+
+@keyframes partners-to-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@media (max-width: 760px) {
+  .partner-inner { min-height: 0; grid-template-columns: 1fr auto; gap: 20px; }
+  .partner-heading br { display: none; }
+  .partner-window { grid-column: 1 / -1; grid-row: 2; }
+  .partner-toggle { grid-row: 1; grid-column: 2; }
+}
