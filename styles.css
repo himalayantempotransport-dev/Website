@@ -242,7 +242,11 @@ input::placeholder {color: #747d92; opacity: 1}
 .error {display: none; color: #a61c28; font-size: .8125rem; padding: .375rem .25rem 0}
 input:is(:user-invalid, [aria-invalid=true]) {background: #fff2f3; border-color: #ba2937}
 input:is(:user-invalid, [aria-invalid=true]) + .error {display: block}
-#quote .button {display: flex; width: min(100%, 285px); min-height: 58px; border-radius: 5px; margin: auto; text-transform: uppercase; font: 600 .93rem Outfit, Montserrat, sans-serif}
+#quote .button {display: flex; gap: .65rem; width: min(100%, 285px); min-height: 58px; border-radius: 5px; margin: auto; text-transform: uppercase; font: 600 .93rem Outfit, Montserrat, sans-serif}
+#quote .button .btn-spinner {display: none; width: 18px; height: 18px; flex: none; border: 2.5px solid #ffffff55; border-top-color: #ffffff; border-radius: 50%; animation: btn-spin .75s linear infinite}
+#quote .button.is-loading {opacity: .88; cursor: wait}
+#quote .button.is-loading .btn-spinner {display: inline-block}
+@keyframes btn-spin {to {transform: rotate(360deg)}}
 .fact {overflow: clip}
 .fact .wrap {display: grid; align-items: center; min-height: 249px; position: relative}
 .fact img {width: 15%; aspect-ratio: 2/3; position: absolute; left: 2%; top: 9px}
@@ -352,7 +356,12 @@ dialog h2 {font-size: 1.75rem; letter-spacing: -.04em; margin: 1.5rem 0 .5rem; l
 dialog h3 {margin: 1.25rem 0 .25rem; font-size: 1.125rem}
 dialog p {color: #575561}
 dialog .button {border-radius: 10px; min-height: 50px; margin-top: 1.5rem}
-#message {white-space: pre-line; overflow-wrap: anywhere; color: var(--navy); background: #f6f4fc; border-radius: 16px; margin: 1.25rem 0; padding: 1.1rem; font-weight: 500}
+#message, #sent-summary {white-space: pre-line; overflow-wrap: anywhere; color: var(--navy); background: #f6f4fc; border-radius: 16px; margin: 1.25rem 0; padding: 1.1rem; font-weight: 500}
+.sent-heading {display: flex; align-items: center; gap: .85rem; margin: 1.5rem 0 .65rem}
+.sent-badge {width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #ecfdf3; color: #15803d; font-size: 1.4rem; font-weight: 800}
+#quote-sent h2 {margin: 0}
+#quote-sent form:last-of-type {display: flex; justify-content: center}
+#quote-sent .button {min-width: min(100%, 220px); min-height: 54px; padding-inline: 2.25rem; font-size: 1rem}
 .edit {margin-top: .75rem; min-height: 44px; font-weight: 600; color: var(--brand)}
 .journal {padding-block: 13rem 6rem}
 .journal .display {margin-block: 2rem 4rem}

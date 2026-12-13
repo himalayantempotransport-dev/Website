@@ -103,7 +103,19 @@ function setupQuote(form) {
   });
 
   const submitButton = form.querySelector('button[type="submit"]');
-  const status = form.querySelector('#form-status');
+  const submitLabel = submitButton.querySelector('.btn-label');
+  const quoteSentDialog = document.querySelector('#quote-sent');
+  const sentSummary = document.querySelector('#sent-summary');
+
+  function setSubmitting(loading) {
+    submitButton.disabled = loading;
+    submitButton.classList.toggle('is-loading', loading);
+    submitButton.setAttribute('aria-busy', String(loading));
+    if (submitLabel) {
+      submitLabel.textContent = loading ? 'Sending Request…' : 'Ask for a Quote';
+    }
+  }
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submitButton.disabled) return;
@@ -117,28 +129,56 @@ function setupQuote(form) {
       'Mobile: +91 ' + mobile.value.replace(/\D/g, '').slice(-10),
     ].join('\n');
 
+    const summary = [
+      'From: ' + from.value.trim(),
+      'To: ' + to.value.trim(),
+      'Service: ' + type.selectedOptions[0].text,
+      'Move size: ' + size.value,
+      'Mobile: +91 ' + mobile.value.replace(/\D/g, '').slice(-10),
+    ].join('\n');
+
+    const payload = {
+      from: from.value.trim(),
+      to: to.value.trim(),
+      type: type.selectedOptions[0].text,
+      size: size.value,
+      mobile: '+91 ' + mobile.value.replace(/\D/g, '').slice(-10),
+      'bot-field': form.elements['bot-field']?.value || '',
+    };
+
     const fields = new URLSearchParams(new FormData(form));
-    fields.set('type', type.selectedOptions[0].text);
-    fields.set('mobile', '+91 ' + mobile.value.replace(/\D/g, '').slice(-10));
-    submitButton.disabled = true;
-    status.textContent = 'Sending your request…';
+    fields.set('type', payload.type);
+    fields.set('mobile', payload.mobile);
+    setSubmitting(true);
     try {
-      // Netlify removes data-netlify when it registers the form at deploy time.
-      if (form.hasAttribute('data-netlify')) throw new Error('Form is not registered');
-      const response = await fetch(form.action, { method: 'POST', body: fields });
-      if (!response.ok) throw new Error('Submission was not accepted');
-    } catch {
-      status.textContent = 'Receipt unconfirmed.';
+      const response = await fetch('/.netlify/functions/send-quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.ok) {
+        throw new Error(data?.error || 'Submission was not accepted');
+      }
+      // Also forward to Netlify Forms when registered at deploy time as a dashboard backup.
+      if (!form.hasAttribute('data-netlify')) {
+        fetch(form.action, { method: 'POST', body: fields }).catch(() => {});
+      }
+    } catch (error) {
+      console.error('Quote submission failed:', error);
       message.textContent = request;
       copyStatus.textContent = '';
       review.showModal();
       return;
     } finally {
-      submitButton.disabled = false;
+      setSubmitting(false);
     }
-    status.textContent = 'Quote request received. Our team will contact you on the number provided.';
     form.reset();
     updateSizes();
+    if (quoteSentDialog && typeof quoteSentDialog.showModal === 'function') {
+      if (sentSummary) sentSummary.textContent = summary;
+      quoteSentDialog.showModal();
+    }
     const chat = whatsappQuoteUrl(WHATSAPP_NUMBER, request);
     if (chat) window.location.assign(chat.href);
   });

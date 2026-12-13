@@ -216,9 +216,11 @@
               <small class="error" id="mobile-error">Enter a 10-digit Indian mobile number, with or without +91.</small>
             </div>
           </div>
-          <button class="button" type="submit">Ask for a Quote</button>
+          <button class="button" type="submit">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span class="btn-label">Ask for a Quote</span>
+          </button>
           <noscript>To request a quote, call <a href="tel:+919216182894">+91 92161 82894</a>.</noscript>
-          <div role="status" id="form-status"></div>
         </form>
       </div>
     </section>
@@ -450,6 +452,18 @@
     <button class="button" id="copy-request" type="button">Copy request</button>
     <p id="copy-status" role="status"></p>
     <form method="dialog"><button class="edit">Edit details</button></form>
+  </dialog>
+
+  <dialog id="quote-sent" aria-labelledby="quote-sent-title" closedby="any">
+    <form method="dialog"><button class="close" aria-label="Close confirmation">×</button></form>
+    <p class="eyebrow">Request quote</p>
+    <div class="sent-heading">
+      <div class="sent-badge" aria-hidden="true">✓</div>
+      <h2 id="quote-sent-title">Your query was sent!</h2>
+    </div>
+    <p>Thank you for choosing Himalayan Tempo Transport. Our team has received your quote request and will contact you shortly on the mobile number provided.</p>
+    <p id="sent-summary"></p>
+    <form method="dialog"><button class="button" autofocus>Done</button></form>
   </dialog>
 </body>
 </html>
